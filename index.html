@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>மொழியே மருந்து — Tamil Vowels &amp; Breath</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg1:#0f2027;
+    --bg2:#203a43;
+    --bg3:#2c5364;
+    --accent:#7ee8fa;
+    --accent2:#90f7ec;
+    --gold:#ffd89b;
+    --panel:rgba(255,255,255,0.06);
+    --panel-border:rgba(255,255,255,0.14);
+    --text:#eaf6f6;
+    --text-dim:#a9c3c7;
+  }
+  *{box-sizing:border-box;}
+  html,body{
+    margin:0;padding:0;height:100%;
+    font-family:'Poppins',sans-serif;
+    color:var(--text);
+    background:
+      radial-gradient(circle at 20% 10%, rgba(126,232,250,0.10), transparent 40%),
+      radial-gradient(circle at 85% 85%, rgba(255,216,155,0.08), transparent 45%),
+      linear-gradient(160deg, var(--bg1), var(--bg2) 55%, var(--bg3));
+    overflow-x:hidden;
+    min-height:100vh;
+  }
+  .tamil{font-family:'Noto Sans Tamil','Poppins',sans-serif;}
+
+  header.title{
+    text-align:center;
+    padding:22px 16px 10px;
+  }
+  header.title .line1{
+    font-family:'Noto Sans Tamil',sans-serif;
+    font-weight:700;
+    font-size:clamp(22px,4vw,34px);
+    letter-spacing:0.5px;
+    background:linear-gradient(90deg,var(--gold),var(--accent2));
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+    margin:0;
+  }
+  header.title .line2{
+    font-family:'Noto Sans Tamil',sans-serif;
+    font-weight:500;
+    font-size:clamp(14px,2.2vw,19px);
+    color:var(--text-dim);
+    margin:6px 0 0;
+  }
+  header.title .hint{
+    margin-top:10px;
+    font-size:12.5px;
+    color:var(--text-dim);
+    opacity:0.75;
+    letter-spacing:0.3px;
+  }
+
+  main.stage{
+    display:flex;
+    flex-wrap:wrap;
+    gap:24px;
+    justify-content:center;
+    align-items:flex-start;
+    padding:10px 20px 20px;
+    max-width:1180px;
+    margin:0 auto;
+  }
+
+  .figure-panel{
+    position:relative;
+    flex:0 0 auto;
+    width:560px;
+    height:550px;
+    background:var(--panel);
+    border:1px solid var(--panel-border);
+    border-radius:24px;
+    backdrop-filter:blur(6px);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+    overflow:hidden;
+  }
+  .breath-glow{
+    position:absolute;
+    width:340px;height:340px;
+    border-radius:50%;
+    background:radial-gradient(circle, rgba(126,232,250,0.16), transparent 70%);
+    animation:breathe 6s ease-in-out infinite;
+    pointer-events:none;
+  }
+  @keyframes breathe{
+    0%,100%{transform:scale(0.85);opacity:0.55;}
+    50%{transform:scale(1.15);opacity:0.95;}
+  }
+
+  .figure-media{
+    position:relative;
+    width:100%;
+    height:100%;
+    border-radius:18px;
+    overflow:hidden;
+    z-index:1;
+    box-shadow:0 10px 40px rgba(0,0,0,0.35);
+  }
+  .figure-media img{
+    display:block;
+    width:100%;
+    height:100%;
+    object-fit:fill;
+    object-position:center top;
+  }
+  svg#figureSvg{
+    position:absolute;
+    top:0; left:0;
+    width:100%;
+    height:100%;
+  }
+
+  .zone-dot{
+    fill:rgba(255,216,155,0.55);
+    stroke:rgba(255,255,255,0.5);
+    stroke-width:1;
+    transition:all .25s ease;
+    
+  }
+  .zone-dot.active{
+    fill:var(--accent2);
+    stroke:#fff;
+    filter:drop-shadow(0 0 6px var(--accent2));
+  }
+
+  .info-panel{
+    flex:1 1 340px;
+    max-width:420px;
+    background:var(--panel);
+    border:1px solid var(--panel-border);
+    border-radius:24px;
+    backdrop-filter:blur(6px);
+    padding:28px 26px;
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+    min-height:520px;
+  }
+  .info-panel .big-letter{
+    font-family:'Noto Sans Tamil',sans-serif;
+    font-size:78px;
+    font-weight:700;
+    line-height:1;
+    background:linear-gradient(135deg,var(--accent2),var(--gold));
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+    text-align:center;
+  }
+  .info-panel .translit{
+    text-align:center;
+    color:var(--text-dim);
+    font-size:16px;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    margin-top:-6px;
+  }
+  .info-panel .divider{
+    height:1px;
+    background:linear-gradient(90deg,transparent,var(--panel-border),transparent);
+    margin:6px 0;
+  }
+  .info-panel .section-label{
+    font-size:11.5px;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+    color:var(--gold);
+    opacity:0.85;
+    margin-bottom:4px;
+  }
+  .info-panel .desc-ta{
+    font-family:'Noto Sans Tamil',sans-serif;
+    font-size:16.5px;
+    line-height:1.7;
+    color:var(--text);
+  }
+  .info-panel .desc-en{
+    font-size:14.5px;
+    line-height:1.7;
+    color:var(--text-dim);
+  }
+  .info-panel .placeholder{
+    margin:auto;
+    text-align:center;
+    color:var(--text-dim);
+    opacity:0.75;
+    font-size:15px;
+    line-height:1.8;
+  }
+  .info-panel .placeholder .emoji{
+    font-size:36px;
+    display:block;
+    margin-bottom:10px;
+  }
+
+  footer.vowel-bar{
+    max-width:1180px;
+    margin:0 auto 30px;
+    padding:14px 16px 6px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+    justify-content:center;
+  }
+  .vowel-btn{
+    font-family:'Noto Sans Tamil',sans-serif;
+    background:var(--panel);
+    border:1px solid var(--panel-border);
+    border-radius:16px;
+    color:var(--text);
+    padding:10px 4px 8px;
+    width:76px;
+    cursor:pointer;
+    transition:transform .15s ease, background .2s ease, box-shadow .2s ease;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:2px;
+  }
+  .vowel-btn .glyph{
+    font-size:28px;
+    font-weight:600;
+  }
+  .vowel-btn .rom{
+    font-family:'Poppins',sans-serif;
+    font-size:10.5px;
+    color:var(--text-dim);
+    letter-spacing:0.5px;
+  }
+  .vowel-btn:hover{
+    transform:translateY(-3px);
+    background:rgba(255,255,255,0.12);
+  }
+  .vowel-btn.active{
+    background:linear-gradient(135deg,rgba(126,232,250,0.25),rgba(255,216,155,0.18));
+    border-color:var(--accent2);
+    box-shadow:0 0 18px rgba(126,232,250,0.35);
+    transform:translateY(-4px);
+  }
+
+  .mic-toggle{
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    width:52px;height:52px;
+    border-radius:50%;
+    border:1px solid var(--panel-border);
+    background:var(--panel);
+    color:var(--text);
+    font-size:20px;
+    cursor:pointer;
+    backdrop-filter:blur(6px);
+    display:flex;align-items:center;justify-content:center;
+    transition:all .2s ease;
+    z-index:20;
+  }
+  .mic-toggle.listening{
+    background:linear-gradient(135deg,#ff7676,#ffb86c);
+    box-shadow:0 0 16px rgba(255,118,118,0.6);
+    animation:pulseMic 1.2s ease-in-out infinite;
+  }
+  @keyframes pulseMic{
+    0%,100%{transform:scale(1);}
+    50%{transform:scale(1.08);}
+  }
+  .mic-hint{
+    position:fixed;
+    bottom:78px;
+    right:16px;
+    font-size:11px;
+    color:var(--text-dim);
+    background:var(--panel);
+    border:1px solid var(--panel-border);
+    padding:5px 9px;
+    border-radius:10px;
+    max-width:180px;
+    text-align:right;
+    display:none;
+    z-index:20;
+  }
+
+  @media (max-width:760px){
+    .figure-panel, .info-panel{max-width:100%;}
+  }
+</style>
+</head>
+<body>
+
+<header class="title">
+  <p class="line1 tamil">மொழியே மருந்து</p>
+  <p class="line2 tamil">தமிழ் பேசுவோம்... சுவாசத்துடன் இணைவோம்!</p>
+  <p class="hint">Tap a vowel below to watch its breath travel to the lips — or try the mic 🎤</p>
+</header>
+
+<main class="stage">
+  <section class="figure-panel">
+    <div class="breath-glow"></div>
+    <div class="figure-media">
+      <img src="assets/body.jpeg" alt="Human torso showing the breath path from throat to chest">
+      <svg id="figureSvg" viewBox="0 0 1024 511" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+        <defs>
+          <!-- Glossy soap bubble gradient with reflective elements -->
+          <radialGradient id="soapBubbleGradient" cx="35%" cy="35%" r="55%">
+            <stop offset="0%" stop-color="#e8f4ff" stop-opacity="0.9"/>
+            <stop offset="25%" stop-color="#6ba3d4" stop-opacity="0.8"/>
+            <stop offset="60%" stop-color="#2d5a9e" stop-opacity="0.7"/>
+            <stop offset="100%" stop-color="#0d2847" stop-opacity="0.5"/>
+          </radialGradient>
+
+          <!-- Highlight for bubble shine -->
+          <radialGradient id="bubbleShine" cx="30%" cy="25%" r="40%">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.6"/>
+            <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+          </radialGradient>
+
+          <!-- Soft glow filter -->
+          <filter id="bubbleGlow" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="1.5" result="blur"/>
+            <feMerge>
+              <feMergeNode in="blur"/>
+              <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+          </filter>
+        </defs>
+
+        <!-- vertical centerline for breath flow (invisible) -->
+
+        <!-- bubble layer, populated dynamically -->
+        <g id="bubbleLayer"></g>
+      </svg>
+    </div>
+  </section>
+
+  <aside class="info-panel" id="infoPanel">
+    <div class="placeholder" id="placeholder">
+      <span class="emoji">🌬️</span>
+      தமிழ் உயிரெழுத்தைத் தேர்ந்தெடுக்கவும்<br>
+      Select a Tamil vowel to see its breath path and meaning appear here.
+    </div>
+  </aside>
+</main>
+
+<footer class="vowel-bar" id="vowelBar"></footer>
+
+<button class="mic-toggle" id="micToggle" title="Try saying a vowel">🎤</button>
+<div class="mic-hint" id="micHint">Listening... say a Tamil vowel sound</div>
+
+<script>
+const VOWELS = [
+  { id:"a",  glyph:"அ", rom:"a",  x:520, y:140, color:"#6ba3d4",
+    ta:"நடு நாக்கில் தொடங்குகிறது. வாய் மெதுவாகத் திறக்கப்பட்டு, ஒலி இயல்பாக, எளிதாக வெளிப்படுகிறது.",
+    en:"Begins at the middle of the tongue. With the mouth gently opened, the sound emerges naturally and effortlessly." },
+  { id:"aa", glyph:"ஆ", rom:"ā",  x:520, y:150, color:"#6ba3d4",
+    ta:"நாக்கின் நடுவுக்கும் பின்புறத்திற்கும் இடையே ஒலிக்கிறது; வாயை இன்னும் அகலமாகத் திறக்க வேண்டும்.",
+    en:"Resonates between the middle and the back of the tongue, requiring a fuller opening of the mouth." },
+  { id:"i",  glyph:"இ", rom:"i",  x:520, y:160, color:"#6ba3d4",
+    ta:"நாக்கின் பின்பகுதியின் முன்புறத்தில் உருவாகிறது, நாக்கு மேல்நோக்கி நகரத் தொடங்கும் இடத்தில்.",
+    en:"Forms at the front portion of the back of the tongue, where the tongue begins to move upward." },
+  { id:"ii", glyph:"ஈ", rom:"ī",  x:520, y:165, color:"#6ba3d4",
+    ta:"நாக்கின் ஆழமான பின்புறத்திலிருந்து ஒலிக்கிறது, மேலும் குவிந்த, நீடித்த ஒலியை உருவாக்குகிறது.",
+    en:"Resonates from the deep back of the tongue, producing a more focused and sustained sound." },
+  { id:"u",  glyph:"உ", rom:"u",  x:520, y:172, color:"#6ba3d4",
+    ta:"ஒலி மேல் தொண்டைக்குள் உயர்கிறது, சுவாசம் இன்னும் வட்டமாக மாறுகிறது.",
+    en:"The resonance rises into the upper throat, where the airflow becomes more rounded." },
+  { id:"uu", glyph:"ஊ", rom:"ū",  x:520, y:185, color:"#6ba3d4",
+    ta:"நடுத் தொண்டின் வழியாக அதிர்கிறது, ஆழமான, செழுமையான தொனியை உருவாக்குகிறது.",
+    en:"Vibrates through the middle throat, creating a deeper and richer tone." },
+  { id:"e",  glyph:"எ", rom:"e",  x:520, y:200, color:"#6ba3d4",
+    ta:"ஒலி மேல் மார்பிற்குள் விரிவடைகிறது, சுவாசம் இன்னும் விரிவாக அதிரத் தொடங்குகிறது.",
+    en:"The sound expands into the upper chest, where the breath begins to resonate more broadly." },
+  { id:"ee", glyph:"ஏ", rom:"ē",  x:520, y:220, color:"#6ba3d4",
+    ta:"மார்பின் நடுப்பகுதியில் ஒலிக்கிறது, குரலுக்கு மேலும் நிறைவைத் தருகிறது.",
+    en:"Resonates through the middle of the chest, giving the voice greater fullness." },
+  { id:"ai", glyph:"ஐ", rom:"ai", x:520, y:295, color:"#6ba3d4",
+    ta:"மேல் மார்பிலிருந்து அதன் ஆற்றலைப் பெறுகிறது, சுவாசத்தையும் குரலையும் ஒன்றிணைக்கிறது.",
+    en:"Draws its energy from the upper chest, blending breath and voice into a unified sound." },
+  { id:"o",  glyph:"ஒ", rom:"o",  x:520, y:345, color:"#6ba3d4",
+    ta:"நடு மார்பின் வழியாக ஒலிக்கிறது, சூடான, வட்டமான அதிர்வை உருவாக்குகிறது.",
+    en:"Resonates through the middle chest, producing a warm, rounded vibration." },
+  { id:"oo", glyph:"ஓ", rom:"ō",  x:520, y:380, color:"#6ba3d4",
+    ta:"ஒலி வயிற்றுக்குள் இறங்குகிறது, ஆழமான சுவாசத்தால் ஆதரிக்கப்படுகிறது.",
+    en:"The resonance descends into the abdomen, supported by deeper breathing." },
+  { id:"au", glyph:"ஔ", rom:"au", x:520, y:440, color:"#6ba3d4",
+    ta:"கீழ் வயிற்றில் பயணத்தை முடிக்கிறது, சுவாசம் அதன் ஆழமான புள்ளியை அடையும் இடத்தில், ஒலி வாயிலாக வாழ்க்கையின் முழு வெளிப்பாட்டைக் குறிக்கிறது.",
+    en:"Completes the journey in the lower abdomen, where breath reaches its deepest point, symbolizing the full expression of life through sound." }
+];
+
+const MOUTH_TIP = { x:520, y:150 };
+
+const vowelBar = document.getElementById('vowelBar');
+const infoPanel = document.getElementById('infoPanel');
+const placeholder = document.getElementById('placeholder');
+const bubbleLayer = document.getElementById('bubbleLayer');
+const svg = document.getElementById('figureSvg');
+
+let currentAnimToken = 0;
+let permanentVowelGlyph = null;
+
+VOWELS.forEach(v => {
+  const btn = document.createElement('button');
+  btn.className = 'vowel-btn';
+  btn.dataset.vowel = v.id;
+  btn.innerHTML = `<span class="glyph tamil">${v.glyph}</span><span class="rom">${v.rom}</span>`;
+  btn.addEventListener('click', () => triggerVowel(v.id));
+  vowelBar.appendChild(btn);
+});
+
+function triggerVowel(id){
+  const v = VOWELS.find(x => x.id === id);
+  if(!v) return;
+
+  document.querySelectorAll('.vowel-btn').forEach(b => b.classList.toggle('active', b.dataset.vowel === id));
+
+  renderInfo(v);
+  animateBubble(v);
+
+  // Remove previous permanent vowel
+  if(permanentVowelGlyph) permanentVowelGlyph.remove();
+
+  // Show permanent glowing vowel at origin
+  permanentVowelGlyph = createPermanentVowel(v.x, v.y, v.glyph);
+
+  // Log vowel starting point for fine-tuning
+  console.log(`${v.glyph} (${v.rom}): x=${v.x}, y=${v.y}`);
+}
+
+function renderInfo(v){
+  if(placeholder) placeholder.remove();
+  infoPanel.innerHTML = `
+    <div class="big-letter tamil">${v.glyph}</div>
+    <div class="translit">${v.rom}</div>
+    <div class="divider"></div>
+    <div>
+      <div class="section-label">தமிழில்</div>
+      <div class="desc-ta tamil">${v.ta}</div>
+    </div>
+    <div class="divider"></div>
+    <div>
+      <div class="section-label">English</div>
+      <div class="desc-en">${v.en}</div>
+    </div>
+  `;
+}
+
+function easeOutQuad(t){
+  return 1 - (1-t)*(1-t);
+}
+
+function easeInOutQuad(t){
+  return t < 0.5 ? 2*t*t : 1 - Math.pow(-2*t+2,2)/2;
+}
+
+function generateSoapBubbles(startX, startY, endX, endY, vowelGlyph, token){
+  const NS = 'http://www.w3.org/2000/svg';
+  const bubbles = [];
+  const bubbleCount = 9;
+  const animDuration = 3200; // 3.2 seconds for travel
+  const delayBetween = 180; // ms between bubble launches
+
+  // Create invisible path for positioning
+  const pathEl = document.createElementNS(NS, 'path');
+  pathEl.setAttribute('d', `M ${startX},${startY} L ${endX},${endY}`);
+  pathEl.setAttribute('fill', 'none');
+  bubbleLayer.appendChild(pathEl);
+  const pathLength = pathEl.getTotalLength();
+
+  for(let i = 0; i < bubbleCount; i++){
+    const bubbleGroup = document.createElementNS(NS, 'g');
+    bubbleGroup.setAttribute('opacity', '0');
+    bubbleLayer.appendChild(bubbleGroup);
+
+    // Main bubble body with glossy gradient - larger bubbles
+    const mainBubble = document.createElementNS(NS, 'circle');
+    const radius = 5.5 + Math.random() * 3.5;
+    mainBubble.setAttribute('r', radius);
+    mainBubble.setAttribute('fill', 'url(#soapBubbleGradient)');
+    mainBubble.setAttribute('filter', 'url(#bubbleGlow)');
+    bubbleGroup.appendChild(mainBubble);
+
+    // Shine/highlight layer
+    const shine = document.createElementNS(NS, 'circle');
+    shine.setAttribute('r', radius * 0.6);
+    shine.setAttribute('fill', 'url(#bubbleShine)');
+    shine.setAttribute('opacity', '0.7');
+    bubbleGroup.appendChild(shine);
+
+    // Outer rim with semi-transparent border effect
+    const rim = document.createElementNS(NS, 'circle');
+    rim.setAttribute('r', radius);
+    rim.setAttribute('fill', 'none');
+    rim.setAttribute('stroke', '#5a8fc7');
+    rim.setAttribute('stroke-width', '0.6');
+    rim.setAttribute('opacity', '0.6');
+    bubbleGroup.appendChild(rim);
+
+    bubbles.push({
+      group: bubbleGroup,
+      mainBubble: mainBubble,
+      shine: shine,
+      rim: rim,
+      radius: radius,
+      delay: i * delayBetween
+    });
+  }
+
+  const startTime = performance.now();
+  let vowelShown = false;
+
+  function animFrame(now){
+    if(token !== currentAnimToken){
+      bubbles.forEach(b => b.group.remove());
+      pathEl.remove();
+      return;
+    }
+
+    const elapsed = now - startTime;
+
+    bubbles.forEach(bubble => {
+      const bubbleAge = elapsed - bubble.delay;
+
+      if(bubbleAge < 0 || bubbleAge > animDuration){
+        bubble.group.setAttribute('opacity', '0');
+        return;
+      }
+
+      const progress = bubbleAge / animDuration;
+      const eased = easeInOutQuad(progress);
+      const distance = eased * pathLength;
+      const point = pathEl.getPointAtLength(distance);
+
+      // Fade in and out
+      let opacity = 1;
+      if(bubbleAge < 200) opacity = bubbleAge / 200;
+      else if(bubbleAge > animDuration - 300) opacity = (animDuration - bubbleAge) / 300;
+
+      bubble.group.setAttribute('cx', point.x);
+      bubble.group.setAttribute('cy', point.y);
+      bubble.group.setAttribute('opacity', opacity * 0.85);
+
+      // Slight pulsing scale effect
+      const pulse = 1 + Math.sin(bubbleAge / 150) * 0.05;
+      bubble.mainBubble.setAttribute('r', bubble.radius * pulse);
+      bubble.shine.setAttribute('r', bubble.radius * 0.6 * pulse);
+      bubble.rim.setAttribute('r', bubble.radius * pulse);
+
+      bubble.group.setAttributeNS(null, 'transform', `translate(${point.x}, ${point.y})`);
+    });
+
+    // Show glowing vowel at mouth when first bubble reaches
+    if(!vowelShown && elapsed > bubbles[0].delay + animDuration * 0.95){
+      vowelShown = true;
+      createGlowingVowel(endX, endY, vowelGlyph);
+    }
+
+    const stillAnimating = bubbles.some(b => elapsed - b.delay < animDuration + 500);
+    if(stillAnimating){
+      requestAnimationFrame(animFrame);
+    } else {
+      bubbles.forEach(b => b.group.remove());
+      pathEl.remove();
+    }
+  }
+
+  requestAnimationFrame(animFrame);
+}
+
+function createPermanentVowel(x, y, glyphText){
+  const NS = 'http://www.w3.org/2000/svg';
+  const circleGroup = document.createElementNS(NS, 'g');
+  circleGroup.setAttribute('opacity', '1');
+  bubbleLayer.appendChild(circleGroup);
+
+  // Main pulsing circle
+  const pulseCircle = document.createElementNS(NS, 'circle');
+  pulseCircle.setAttribute('cx', '0');
+  pulseCircle.setAttribute('cy', '0');
+  pulseCircle.setAttribute('r', '6');
+  pulseCircle.setAttribute('fill', '#6ba3d4');
+  pulseCircle.setAttribute('opacity', '0.8');
+  pulseCircle.setAttribute('filter', 'url(#bubbleGlow)');
+  circleGroup.appendChild(pulseCircle);
+
+  // Outer glow ring
+  const glowRing = document.createElementNS(NS, 'circle');
+  glowRing.setAttribute('cx', '0');
+  glowRing.setAttribute('cy', '0');
+  glowRing.setAttribute('r', '6');
+  glowRing.setAttribute('fill', 'none');
+  glowRing.setAttribute('stroke', '#2d5a9e');
+  glowRing.setAttribute('stroke-width', '1');
+  glowRing.setAttribute('opacity', '0.4');
+  circleGroup.appendChild(glowRing);
+
+  circleGroup.setAttributeNS(null, 'transform', `translate(${x}, ${y})`);
+
+  // Pulsing animation
+  const startTime = performance.now();
+  function pulseFrame(now){
+    const elapsed = now - startTime;
+    const pulseProgress = (elapsed % 1000) / 1000;
+    const pulseScale = 1 + Math.sin(pulseProgress * Math.PI * 2) * 0.3;
+
+    pulseCircle.setAttribute('r', 6 * pulseScale);
+    glowRing.setAttribute('r', 6 * pulseScale);
+
+    requestAnimationFrame(pulseFrame);
+  }
+
+  requestAnimationFrame(pulseFrame);
+
+  return circleGroup;
+}
+
+function createGlowingVowel(x, y, glyphText){
+  const NS = 'http://www.w3.org/2000/svg';
+  const glyphGroup = document.createElementNS(NS, 'g');
+  glyphGroup.setAttribute('opacity', '0');
+  bubbleLayer.appendChild(glyphGroup);
+
+  // Outer glow circles
+  for(let i = 3; i >= 1; i--){
+    const glow = document.createElementNS(NS, 'circle');
+    glow.setAttribute('cx', '0');
+    glow.setAttribute('cy', '0');
+    glow.setAttribute('r', 24 + i * 8);
+    glow.setAttribute('fill', 'none');
+    glow.setAttribute('stroke', '#2d5a9e');
+    glow.setAttribute('stroke-width', '1');
+    glow.setAttribute('opacity', 0.2 / i);
+    glyphGroup.appendChild(glow);
+  }
+
+  // Tamil glyph text - same color as bubbles
+  const textEl = document.createElementNS(NS, 'text');
+  textEl.setAttribute('x', '0');
+  textEl.setAttribute('y', '0');
+  textEl.setAttribute('font-family', 'Noto Sans Tamil, sans-serif');
+  textEl.setAttribute('font-size', '48');
+  textEl.setAttribute('font-weight', '700');
+  textEl.setAttribute('text-anchor', 'middle');
+  textEl.setAttribute('dominant-baseline', 'middle');
+  textEl.setAttribute('fill', '#6ba3d4');
+  textEl.setAttribute('opacity', '0.9');
+  textEl.setAttribute('filter', 'url(#bubbleGlow)');
+  textEl.textContent = glyphText;
+  glyphGroup.appendChild(textEl);
+
+  glyphGroup.setAttributeNS(null, 'transform', `translate(${x}, ${y})`);
+
+  const startTime = performance.now();
+  function glowFrame(now){
+    const elapsed = now - startTime;
+    const duration = 1200;
+
+    if(elapsed > duration){
+      glyphGroup.remove();
+      return;
+    }
+
+    const progress = elapsed / duration;
+    let opacity = 0;
+    if(progress < 0.2) opacity = progress / 0.2;
+    else if(progress > 0.8) opacity = (1 - progress) / 0.2;
+    else opacity = 1;
+
+    glyphGroup.setAttribute('opacity', opacity);
+
+    // Float upward
+    const floatY = progress * 40;
+    const baseTransform = `translate(${x}, ${y - floatY})`;
+    glyphGroup.setAttributeNS(null, 'transform', baseTransform);
+
+    requestAnimationFrame(glowFrame);
+  }
+
+  requestAnimationFrame(glowFrame);
+}
+
+function animateBubble(v){
+  const token = ++currentAnimToken;
+  generateSoapBubbles(v.x, v.y, MOUTH_TIP.x, MOUTH_TIP.y, v.glyph, token);
+}
+
+/* ---------- optional voice control ---------- */
+const micToggle = document.getElementById('micToggle');
+const micHint = document.getElementById('micHint');
+const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+let recognizer = null;
+let listening = false;
+
+const VOICE_MATCHERS = [
+  { id:'a',  patterns:['அ','a'] },
+  { id:'aa', patterns:['ஆ','aa','aah','ā'] },
+  { id:'i',  patterns:['இ','i','ee'] },
+  { id:'ii', patterns:['ஈ','ii','eee'] },
+  { id:'u',  patterns:['உ','u'] },
+  { id:'uu', patterns:['ஊ','uu','oo'] },
+  { id:'e',  patterns:['எ','e'] },
+  { id:'ee', patterns:['ஏ','ea'] },
+  { id:'ai', patterns:['ஐ','ai','eye'] },
+  { id:'o',  patterns:['ஒ','o'] },
+  { id:'oo', patterns:['ஓ','oh'] },
+  { id:'au', patterns:['ஔ','au','ow'] },
+];
+
+function matchVoice(transcript){
+  const t = transcript.trim().toLowerCase();
+  for(const m of VOICE_MATCHERS){
+    for(const p of m.patterns){
+      if(t === p.toLowerCase() || t.includes(p.toLowerCase())) return m.id;
+    }
+  }
+  return null;
+}
+
+if(SpeechRecognition){
+  recognizer = new SpeechRecognition();
+  recognizer.lang = 'ta-IN';
+  recognizer.continuous = true;
+  recognizer.interimResults = false;
+
+  recognizer.onresult = (event) => {
+    const last = event.results[event.results.length - 1];
+    const transcript = last[0].transcript;
+    const id = matchVoice(transcript);
+    if(id) triggerVowel(id);
+  };
+  recognizer.onerror = () => { stopListening(); };
+  recognizer.onend = () => { if(listening) recognizer.start(); };
+} else {
+  micToggle.title = 'Voice input not supported in this browser';
+}
+
+function startListening(){
+  if(!recognizer) return;
+  try{ recognizer.start(); }catch(e){}
+  listening = true;
+  micToggle.classList.add('listening');
+  micHint.style.display = 'block';
+}
+function stopListening(){
+  if(recognizer){ try{ recognizer.stop(); }catch(e){} }
+  listening = false;
+  micToggle.classList.remove('listening');
+  micHint.style.display = 'none';
+}
+
+micToggle.addEventListener('click', () => {
+  if(!SpeechRecognition){
+    alert('Voice recognition is not supported in this browser. Try Chrome.');
+    return;
+  }
+  listening ? stopListening() : startListening();
+});
+</script>
+</body>
+</html>
